@@ -1,0 +1,172 @@
+:root {
+  --bg-color: #0d1117;
+  --text-primary: #ffffff;
+  --text-secondary: #a3b3cc;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --accent-1: #6b21a8;
+  --accent-2: #2563eb;
+  --accent-3: #db2777;
+  --accent-hover: rgba(255, 255, 255, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Background Animated Blobs */
+.blob {
+  position: absolute;
+  filter: blur(80px);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 20s infinite ease-in-out alternate;
+}
+.blob1 { width: 50vw; height: 50vw; background-color: var(--accent-1); top: -10%; left: -10%; }
+.blob2 { width: 40vw; height: 40vw; background-color: var(--accent-2); bottom: -20%; right: -10%; animation-delay: -5s; }
+.blob3 { width: 30vw; height: 30vw; background-color: var(--accent-3); top: 40%; left: 30%; animation-delay: -10s; }
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5%, 10%) scale(1.1); }
+  100% { transform: translate(-5%, 5%) scale(0.9); }
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 100px 20px 40px; 
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Setup animation-on-scroll classes */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: opacity, transform;
+}
+
+/* Glassmorphism Classes */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 40px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Typography elements */
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 10px;
+}
+section p {
+  color: var(--text-secondary);
+  margin-bottom: 15px;
+}
+section ul.bullet-list {
+  color: var(--text-secondary);
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+section ul.bullet-list li {
+  margin-bottom: 8px;
+}
+
+/* Flex layouts */
+.flex-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.btn:hover {
+  background: var(--accent-hover);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-1));
+  border-color: transparent;
+}
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* Progress Bars */
+.progress-bg {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
+  border-radius: 4px;
+}
+
+/* General Boxes */
+.subsection-box {
+  background: rgba(0,0,0,0.2);
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255,255,255,0.03);
+  transition: border-color 0.3s ease;
+}
+.subsection-box:hover {
+  border-color: rgba(255,255,255,0.15);
+}
+.subsection-box h3 {
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+  color: #fff;
+}
